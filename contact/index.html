@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Contact — Countdown</title>
+  <meta name="description"
+    content="Contact Countdown gym. Send us a message, find our location, and check opening hours." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Base styles from root -->
+  <link rel="stylesheet" href="/cssreset.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/global.css" />
+  <!-- Page-specific -->
+  <link rel="stylesheet" href="/contact/style.css" />
+
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+</head>
+
+<body>
+  <!-- Header (injected) -->
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Mini landing -->
+    <section class="cd-page-hero cd-contact-hero">
+      <div class="cd-page-hero-inner">
+        <p class="cd-kicker">Contact</p>
+        <h1 class="cd-page-title">Talk to the team.</h1>
+        <p class="cd-page-sub">
+          Message us, find the club, and check today’s staffed hours.
+        </p>
+
+        <ul class="cd-page-chips">
+          <li class="cd-chip">Open 24/7</li>
+          <li class="cd-chip">Staffed 8am–8pm</li>
+          <li class="cd-chip">EC1V · London</li>
+        </ul>
+      </div>
+      <span class="cd-page-hero-overlay" aria-hidden="true"></span>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="cd-section cd-contact" id="contact">
+      <div class="cd-container">
+        <div class="cd-form-head">
+          <p class="cd-kicker">Get in touch</p>
+          <h2 class="cd-h2">Send us a message</h2>
+          <p class="cd-lead">We usually reply within 24 hours (Mon–Fri, 8am–8pm).</p>
+        </div>
+
+        <form class="cd-form" id="contact-form" action="send.php" method="post" novalidate>
+          <!-- Honeypot (spam trap) -->
+          <input type="text" name="company" id="company" class="cd-hp" tabindex="-1" autocomplete="off"
+            aria-hidden="true" />
+
+          <div class="cd-field-grid">
+            <div class="cd-field">
+              <label for="name">Full name <span aria-hidden="true">*</span></label>
+              <input class="cd-input" type="text" id="name" name="name" required autocomplete="name" />
+              <small class="cd-help" id="name-help">Your real name helps us respond properly.</small>
+            </div>
+
+            <div class="cd-field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input class="cd-input" type="email" id="email" name="email" required autocomplete="email" />
+              <small class="cd-help">We’ll only use this to reply.</small>
+            </div>
+
+            <div class="cd-field">
+              <label for="phone">Phone (optional)</label>
+              <input class="cd-input" type="tel" id="phone" name="phone" inputmode="tel" pattern="^[0-9+()\-.\s]{7,}$"
+                autocomplete="tel" />
+              <small class="cd-help">Digits, spaces, +, () and - are fine.</small>
+            </div>
+
+            <div class="cd-field">
+              <label for="topic">Topic <span aria-hidden="true">*</span></label>
+              <select class="cd-select" id="topic" name="topic" required>
+                <option value="" selected disabled>Select a topic…</option>
+                <option>General enquiry</option>
+                <option>Membership question</option>
+                <option>Personal training</option>
+                <option>Classes & schedule</option>
+                <option>Billing & account</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="cd-field cd-field-full">
+              <label for="message">Message <span aria-hidden="true">*</span></label>
+              <textarea class="cd-textarea" id="message" name="message" rows="7" minlength="10" maxlength="1000"
+                required></textarea>
+              <div class="cd-help-row">
+                <small class="cd-help">Min 10 characters.</small>
+                <small class="cd-help"><span id="cd-count">0</span>/1000</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="cd-form-actions">
+            <button type="submit" class="cd-btn-cta">Send Message</button>
+            <p class="cd-form-note">By submitting, you agree to our <a href="#" rel="nofollow">terms</a>.</p>
+          </div>
+
+          <div class="cd-alert cd-alert-success" id="form-success" hidden>
+            ✅ Thanks! Your message has been received—we’ll get back to you shortly.
+          </div>
+          <div class="cd-alert cd-alert-error" id="form-error" hidden>
+            ⚠️ Something went wrong. Please try again, or email <a
+              href="mailto:hello@countdown.example">hello@countdown.example</a>.
+          </div>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- Location -->
+    <section class="cd-section cd-location" id="location">
+      <div class="cd-container cd-location-grid">
+        <!-- Map -->
+        <div class="cd-map-wrap">
+          <div class="cd-map-embed">
+            <iframe title="Countdown Gym on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen src="https://www.google.com/maps?q=124+City+Road,+London+EC1V+2NX&output=embed">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Address / actions -->
+        <aside class="cd-location-aside">
+          <h3 class="cd-h3">Find us</h3>
+          <address class="cd-address">
+            124 City Road<br>London EC1V 2NX
+          </address>
+
+          <div class="cd-map-actions">
+            <a class="cd-btn-cta" target="_blank" rel="noopener"
+              href="https://www.google.com/maps?q=124+City+Road,+London+EC1V+2NX">
+              Get Directions
+            </a>
+            <a class="cd-btn-ghost" href="mailto:hello@countdown.example">Email Reception</a>
+          </div>
+
+          <p class="cd-loc-note">Closest Tube: Old Street (Northern). Street parking limited.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Opening Hours -->
+    <section class="cd-section cd-hours" id="hours">
+      <div class="cd-container">
+        <div class="cd-hours-card">
+          <div class="cd-hours-head">
+            <h3 class="cd-h3">Opening Hours</h3>
+            <p class="cd-hours-sub">Gym access <strong>24/7</strong>. Staffed reception <strong>8:00–20:00</strong>
+              daily.</p>
+          </div>
+
+          <ul class="cd-hours-list">
+            <!-- data-day: 0=Sun, 1=Mon, ... 6=Sat -->
+            <li data-day="1"><span>Monday</span><span>Staffed 08:00 – 20:00</span></li>
+            <li data-day="2"><span>Tuesday</span><span>Staffed 08:00 – 20:00</span></li>
+            <li data-day="3"><span>Wednesday</span><span>Staffed 08:00 – 20:00</span></li>
+            <li data-day="4"><span>Thursday</span><span>Staffed 08:00 – 20:00</span></li>
+            <li data-day="5"><span>Friday</span><span>Staffed 08:00 – 20:00</span></li>
+            <li data-day="6"><span>Saturday</span><span>Staffed 08:00 – 20:00</span></li>
+            <li data-day="0"><span>Sunday</span><span>Staffed 08:00 – 20:00</span></li>
+          </ul>
+
+          <p class="cd-hours-note">Bank holidays may differ — check socials for updates.</p>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+
+
+  <!-- components/footer.html -->
+  <footer class="cd-footer" role="contentinfo">
+    <div class="cd-container cd-foot-grid">
+      <!-- Brand / CTA -->
+      <div class="cd-foot-brand">
+        <a href="/" class="cd-logo" aria-label="Countdown — Home">
+          <span class="cd-logo-mark">C</span>
+          <span class="cd-logo-text">Countdown</span>
+        </a>
+        <p class="cd-foot-tagline">Train. Track. Transform.</p>
+        <a href="/#free-pass" class="cd-btn-cta cd-foot-cta">Start Free Week</a>
+
+        <ul class="cd-socials" aria-label="Social links">
+          <li><a href="#" class="cd-social" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor"
+                  d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm5.25-.95a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z" />
+              </svg>
+              Instagram
+            </a></li>
+          <li><a href="#" class="cd-social" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor"
+                  d="M14.5 2h2.2c.2 2 1.6 3.6 3.6 3.9v2.3c-1.4-.1-2.7-.5-3.8-1.2v6.9c0 3.5-2.8 6.3-6.3 6.3S4 17.4 4 13.9 6.8 7.6 10.3 7.6c.3 0 .6 0 .9.1v2.4c-.3-.1-.6-.1-.9-.1a3.8 3.8 0 1 0 3.8 3.9V2Z" />
+              </svg>
+              TikTok
+            </a></li>
+          <li><a href="#" class="cd-social" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor"
+                  d="M23 12s0-3.4-.5-5a3 3 0 0 0-2-2C18.9 4 12 4 12 4s-6.9 0-8.5.9a3 3 0 0 0-2 2C1 8.6 1 12 1 12s0 3.4.5 5a3 3 0 0 0 2 2C5.1 20 12 20 12 20s6.9 0 8.5-.9a3 3 0 0 0 2-2c.5-1.6.5-5 .5-5ZM10 15.5v-7l6 3.5-6 3.5Z" />
+              </svg>
+              YouTube
+            </a></li>
+        </ul>
+      </div>
+
+      <!-- Explore -->
+      <div class="cd-foot-col" role="navigation" aria-label="Explore">
+        <h4 class="cd-foot-title">Explore</h4>
+        <ul class="cd-foot-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="/memberships/">Memberships</a></li>
+          <li><a href="#classes">Classes</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+          <li><a href="#free-pass">Free Pass</a></li>
+        </ul>
+      </div>
+
+      <!-- Info -->
+      <div class="cd-foot-col" role="navigation" aria-label="Info">
+        <h4 class="cd-foot-title">Info</h4>
+        <ul class="cd-foot-links">
+          <li><a href="#" rel="nofollow">Terms & Conditions</a></li>
+          <li><a href="#" rel="nofollow">Privacy Policy</a></li>
+          <li><a href="mailto:hello@countdown.example">hello@countdown.example</a></li>
+        </ul>
+      </div>
+
+      <!-- Visit -->
+      <div class="cd-foot-col">
+        <h4 class="cd-foot-title">Visit</h4>
+        <address class="cd-foot-address">
+          124 City Road, London EC1V 2NX<br>
+          Open 24/7 (staffed 8am–8pm)
+        </address>
+        <p class="cd-foot-small">Student & NHS discounts available.</p>
+      </div>
+    </div>
+
+
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/global.js" defer></script>
+  <script src="/contact/script.js" defer></script>
+</body>
+
+</html>
